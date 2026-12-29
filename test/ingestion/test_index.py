@@ -53,3 +53,18 @@ def test_yfinance_returns_None_if_empty():
     result = fetcher.fetch(series)
 
     assert result is None
+
+
+def test_yfinance_requests_unadjusted_prices():
+    fake_ticker_object = MagicMock()
+    fake_ticker_object.history.return_value = pd.DataFrame({"Close": [1.0]})
+
+    fake_client = MagicMock()
+    fake_client.Ticker.return_value = fake_ticker_object
+
+    YfinanceFetcher(fake_client).fetch(IndexSeries(ticker="SPY", name="S&P500"))
+
+    fake_ticker_object.history.assert_called_once_with(
+        period="5y", interval="1d", auto_adjust=False
+    )
+    

@@ -35,7 +35,7 @@ class YfinanceFetcher:
         self.client = client
 
     
-    def fetch(self, series: IndexSeries) -> pd.DataFrame:
+    def fetch(self, series: IndexSeries) -> pd.DataFrame | None:
         """
         Fetch historical price data for a single index series.
 
@@ -44,12 +44,11 @@ class YfinanceFetcher:
 
         Returns:
             pandas.DataFrame or None: Historical OHLCV data if successful,
-            otherwise None if no data was returned or an unexpected error
-            occurred.
+            otherwise None if no data was returned.
         """
 
         ticker = self.client.Ticker(series.ticker)
-        df = ticker.history(period="5y", interval="1d", auto_adjust=True)
+        df = ticker.history(period="5y", interval="1d", auto_adjust=False)
 
         if df.empty:
             logger.error(f"No data returned for {series.name} ({series.ticker})")

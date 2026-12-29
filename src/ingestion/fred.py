@@ -29,7 +29,7 @@ class FredSeriesFetcher:
     A class to fetch series data from the FRED API.
 
     Attributes:
-        client (Fred): FRED API client used to retrieve series data.
+        client (Fred): FRED API client used to retrieve series data. Fred(api_key)
     """
 
     def __init__(self, client: Fred):
