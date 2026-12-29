@@ -1,7 +1,7 @@
 import logging
 
-from src.ingestion.oil_api_ingest import fetch_oil_prices
-from src.ingestion.kafka_consumer import energy_consumer
+from ingestion.old_oil_api_ingest import fetch_oil_prices
+from ingestion.old_kafka_consumer import energy_consumer
 from pyspark.sql.functions import col, from_json, current_timestamp, lit
 from pyspark.sql.utils import AnalysisException
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType, TimestampType
